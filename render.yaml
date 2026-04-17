@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: kerala-office-navigator
+    runtime: python
+    repo: https://github.com/YOUR_USERNAME/kerala-office-navigator
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASS
+        value: admin123
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        fromDatabase:
+          name: kerala-office-db
+          property: connectionString
+
+  - type: postgresql
+    name: kerala-office-db
+    plan: free
+    region: oregon

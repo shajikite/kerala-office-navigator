@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Kerala Office Navigator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👨‍💼 Admin Dashboard</h1>
+            <div class="admin-actions">
+                <a href="/" class="btn-link">View Site</a>
+                <a href="/admin/logout" class="btn-link">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Add District Section -->
+        <div class="selection-card">
+            <h2>Add New District</h2>
+            <form method="POST" action="/admin/district/add">
+                <div class="form-group">
+                    <label for="district_name">District Name</label>
+                    <input type="text" id="district_name" name="district_name" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-submit">Add District</button>
+            </form>
+        </div>
+
+        <!-- Add Office Section -->
+        <div class="selection-card">
+            <h2>Add New Office</h2>
+            <form method="POST" action="/admin/office/add">
+                <div class="form-group">
+                    <label for="district_id">District</label>
+                    <select id="district_id" name="district_id" class="form-control" required>
+                        <option value="">Select District</option>
+                        {% for district in districts %}
+                            <option value="{{ district.id }}">{{ district.district_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="office_name">Office Name</label>
+                    <input type="text" id="office_name" name="office_name" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="latitude">Latitude</label>
+                    <input type="number" step="any" id="latitude" name="latitude" class="form-control" required>
+                    <small>Example: 8.5241</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="longitude">Longitude</label>
+                    <input type="number" step="any" id="longitude" name="longitude" class="form-control" required>
+                    <small>Example: 76.9366</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address (Optional)</label>
+                    <textarea id="address" name="address" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Add Office</button>
+            </form>
+        </div>
+
+        <!-- List Offices Section -->
+        <div class="selection-card">
+            <h2>Manage Offices</h2>
+            <div class="table-responsive">
+                <table class="office-table">
+                    <thead>
+                        <tr>
+                            <th>District</th>
+                            <th>Office Name</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for office in offices %}
+                        <tr>
+                            <form method="POST" action="/admin/office/edit/{{ office.id }}" style="display: inline;">
+                                <td>{{ office.district_name }}</td>
+                                <td><input type="text" name="office_name" value="{{ office.office_name }}" required></td>
+                                <td><input type="number" step="any" name="latitude" value="{{ office.latitude }}" required style="width: 100px;"></td>
+                                <td><input type="number" step="any" name="longitude" value="{{ office.longitude }}" required style="width: 100px;"></td>
+                                <td><input type="text" name="address" value="{{ office.address or '' }}" style="width: 150px;"></td>
+                                <td>
+                                    <button type="submit" class="btn-edit">Update</button>
+                            </form>
+                            <form method="POST" action="/admin/office/delete/{{ office.id }}" style="display: inline;" onsubmit="return confirm('Are you sure?')">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                                </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

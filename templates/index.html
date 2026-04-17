@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kerala Office Navigator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏢 Kerala Office Navigator</h1>
+            <p>Find and navigate to government offices across Kerala</p>
+        </div>
+
+        <div class="selection-card">
+            <div class="form-group">
+                <label for="district">Select District</label>
+                <select id="district" class="form-control">
+                    <option value="">Choose a district...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="office">Select Office</label>
+                <select id="office" class="form-control" disabled>
+                    <option value="">First select a district...</option>
+                </select>
+            </div>
+
+            <div id="office-details" style="display: none;">
+                <div class="details-card">
+                    <h3>Office Details</h3>
+                    <p><strong>📍 Address:</strong> <span id="address"></span></p>
+                    <p><strong>🗺️ Location:</strong> <span id="coordinates"></span></p>
+                    <button id="navigate-btn" class="btn-navigate">
+                        🧭 Navigate with Google Maps
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Scan QR code for quick access | <a href="/admin/login">Admin Login</a></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
